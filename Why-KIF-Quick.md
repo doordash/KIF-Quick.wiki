@@ -34,7 +34,6 @@ class LoginSpec: KIFSpec {
 
 ```objective-c
 #import "LoginTests.h"
-#import "KIFUITestActor+EXAdditions.h"
 
 @implementation LoginTests
 
