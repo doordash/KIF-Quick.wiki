@@ -25,7 +25,7 @@ class LoginSpec: KIFSpec {
                 it("should open Welcome page") {
                     viewTester().usingLabel("Login User Name").enterText("user@example.com")
                     viewTester().usingLabel("Login Password").enterText("thisismypassword")
-                    viewTester().usingLabel("Login").tap()
+                    viewTester().usingLabel("Log In").tap()
                     viewTester().usingLabel("Welcome").waitForView()
                 }
 
