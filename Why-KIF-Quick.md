@@ -18,11 +18,19 @@ class LoginSpec: KIFSpec {
     override func spec() {
         describe("successful login") {
             context("home view") {
+                beforeEach() {
+                    tester().navigateToLoginPage()
+                }
+
                 it("should open Welcome page") {
                     viewTester().usingLabel("Login User Name").enterText("user@example.com")
                     viewTester().usingLabel("Login Password").enterText("thisismypassword")
                     viewTester().usingLabel("Login").tap()
                     viewTester().usingLabel("Welcome").waitForView()
+                }
+
+                afterEach() {
+                    tester().returnToLoggedOutHomeScreen()
                 }
             }
         }
