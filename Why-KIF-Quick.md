@@ -6,3 +6,57 @@ We do write an integration functional tests for our iOS app using KIF framework.
 At the same time we are developing in Swift and write our unit tests in Swift. Actually we are using Quick and Nimble frameworks to help us with that. Quick is a behavior-driven development framework for Swift inspired by RSpec. See this blog post introducing Quick: [Unit Testing in Swift: A Quick Look at Quick](https://www.natashatherobot.com/unit-testing-in-swift-a-quick-look-at-quick/)
 
 Using BDD specs for testing gives us better readable specifications with nested contexts. That's exactly what KIF-Quick enables for our user tests. UI tests benefit even more from BDD style then unit tests as our domain specific language is shared beyond the development. See this great article on [Behavior-driven development](https://en.wikipedia.org/wiki/Behavior-driven_development) on Wikipedia.
+
+## Compare two examples:
+
+### KIF Spec using Quick BDD syntax in Swift
+```Swift
+import Quick
+import KIF_Quick
+
+class LoginSpec: KIFSpec {
+    override func spec() {
+        describe("successful login") {
+            context("home view") {
+                it("should open Welcome page") {
+                    viewTester().usingLabel("Login User Name").enterText("user@example.com")
+                    viewTester().usingLabel("Login Password").enterText("thisismypassword")
+                    viewTester().usingLabel("Login").tap()
+                    viewTester().usingLabel("Welcome").waitForView()
+                }
+            }
+        }
+    }
+}
+```
+
+### KIF Test in Objective-C
+
+```objective-c
+#import "LoginTests.h"
+#import "KIFUITestActor+EXAdditions.h"
+
+@implementation LoginTests
+
+- (void)beforeEach
+{
+    [tester navigateToLoginPage];
+}
+
+- (void)afterEach
+{
+    [tester returnToLoggedOutHomeScreen];
+}
+
+- (void)testSuccessfulLogin
+{
+    [tester enterText:@"user@example.com" intoViewWithAccessibilityLabel:@"Login User Name"];
+    [tester enterText:@"thisismypassword" intoViewWithAccessibilityLabel:@"Login Password"];
+    [tester tapViewWithAccessibilityLabel:@"Log In"];
+
+    // Verify that the login succeeded
+    [tester waitForTappableViewWithAccessibilityLabel:@"Welcome"];
+}
+
+@end
+```
