@@ -7,7 +7,8 @@ At the same time we are developing in Swift and write our unit tests in Swift. A
 
 Using BDD specs for testing gives us better readable specifications with nested contexts. That's exactly what KIF-Quick enables for our user tests. UI tests benefit even more from BDD style then unit tests as our domain specific language is shared beyond the development. See this great article on [Behavior-driven development](https://en.wikipedia.org/wiki/Behavior-driven_development) on Wikipedia.
 
-## Compare two examples:
+## Examples
+Compare two examples of tests for app login below. First one is using KIF-Quick and another one regular XCTest.
 
 ### KIF Spec using Quick BDD syntax in Swift
 ```Swift
