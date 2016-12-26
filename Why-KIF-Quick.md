@@ -1,6 +1,8 @@
 ## Why we made KIF-Quick
 ### tldr; UI testing in Swift using BDD
 
+It's a natural integration of two technologies: http://stackoverflow.com/a/41327012/7341239
+
 For our UI integration tests we use KIF framework. Why we choose KIF is better explained in this blog post by LinkedIn Engineering: [UI Automation: Keep it Functional – and Stable!](https://engineering.linkedin.com/blog/2016/01/ui-automation--keep-it-functional--and-stable-)
 
 At the same time we are developing in Swift and write our unit tests in Swift. Actually we are using Quick and Nimble frameworks to help us with that. Quick is a behavior-driven development framework for Swift inspired by RSpec. See this blog post introducing Quick: [Unit Testing in Swift: A Quick Look at Quick](https://www.natashatherobot.com/unit-testing-in-swift-a-quick-look-at-quick/)
